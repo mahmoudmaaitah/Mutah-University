@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mutah-university-pwa-v5';
+const CACHE_NAME = 'mutah-university-pwa-v13';
 const APP_SHELL = [
   './',
   './index.html',
@@ -16,7 +16,15 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => Promise.allSettled(APP_SHELL.map((url) => cache.add(url))))
+      .then((cache) =>
+        Promise.allSettled(
+          APP_SHELL.map((url) =>
+            fetch(url, { cache: 'no-cache' }).then((res) => {
+              if (res.ok) return cache.put(url, res);
+            })
+          )
+        )
+      )
       .then(() => self.skipWaiting())
   );
 });
@@ -29,6 +37,13 @@ self.addEventListener('activate', (event) => {
         Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
       )
       .then(() => self.clients.claim())
+      .then(() =>
+        self.clients.matchAll({ type: 'window', includeUncontrolled: false }).then((clients) => {
+          clients.forEach((client) => {
+            client.postMessage({ type: 'PWA_UPDATED', cache: CACHE_NAME });
+          });
+        })
+      )
   );
 });
 
@@ -46,10 +61,10 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.includes('/api/')) return;
 
-  // HTML navigations: network-first so deployed updates appear immediately
+  // HTML navigations: always bypass HTTP cache so new PWA deploys load immediately
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-cache' })
         .then((res) => {
           if (res.ok) {
             const clone = res.clone();
@@ -62,10 +77,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Never serve stale sw.js or manifest from SW cache
+  if (url.pathname.endsWith('/sw.js') || url.pathname.endsWith('/manifest.webmanifest')) {
+    event.respondWith(fetch(request, { cache: 'no-cache' }).catch(() => caches.match(request)));
+    return;
+  }
+
   // Offline JSON snapshots: network-first with cached fallback
   if (url.pathname.includes('/data/') && url.pathname.endsWith('.json')) {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-cache' })
         .then((res) => {
           if (res.ok) {
             const clone = res.clone();
