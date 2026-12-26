@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0D5C3E"/>
+  <!-- Architectural pointed arch inspired by Karak/Mutah heritage -->
+  <path d="M16 48V29C16 20 32 11 32 11C32 11 48 20 48 29V48" stroke="#D4AF5A" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Geometric open book + precision compass motif -->
+  <path d="M21 43.5C25.5 41.5 29 41.8 32 44.5C35 41.8 38.5 41.5 43 43.5V31.5C38.5 29.5 35 29.8 32 32.5C29 29.8 25.5 29.5 21 31.5V43.5Z" fill="#FFFFFF" fill-opacity="0.96"/>
+  <line x1="32" y1="32.5" x2="32" y2="44.5" stroke="#0D5C3E" stroke-width="1.6"/>
+  <!-- Precision star/diamond above book -->
+  <path d="M32 18L34.4 22.6L39 25L34.4 27.4L32 32L29.6 27.4L25 25L29.6 22.6L32 18Z" fill="#D4AF5A" fill-opacity="0.95"/>
+  <!-- Baseline foundation -->
+  <line x1="13" y1="49.5" x2="51" y2="49.5" stroke="#D4AF5A" stroke-width="2" stroke-linecap="round"/>
+</svg>

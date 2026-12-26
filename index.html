@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4EFE7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#110D10" />
+    <meta name="description" content="جامعة مؤتة — جامعة السيف والقلم: الخطط الدراسية المعتمدة، جريدة المواد، مركز الامتحانات والتقويم 2026/2027، حاسبة المعدل التراكمي، وملتقى مؤتة." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="جامعة مؤتة" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta property="og:title" content="جامعة مؤتة | جامعة السيف والقلم" />
+    <meta property="og:description" content="المنصة الجامعية لطلبة جامعة مؤتة — متوفرة للآيفون (Safari PWA) والأندرويد." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./icons/mutah-icon-512.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/mutah-icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+    <link rel="apple-touch-icon" sizes="512x512" href="./icons/mutah-icon-512.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>جامعة مؤتة | جامعة السيف والقلم</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('mutah_eng_theme_v1');
+          if (t === 'dark' || t === 'light') {
+            document.documentElement.setAttribute('data-theme', t);
+          }
+          var l = localStorage.getItem('mutah_eng_locale_v1');
+          if (l === 'en' || l === 'ar') {
+            document.documentElement.lang = l;
+            document.documentElement.dir = l === 'en' ? 'ltr' : 'rtl';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-B_jLv_AR.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-uXogD1-m.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
