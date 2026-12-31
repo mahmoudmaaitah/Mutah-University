@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mutah-university-pwa-v42';
+const CACHE_NAME = 'mutah-university-pwa-v43';
 const APP_SHELL = [
   './',
   './index.html',
