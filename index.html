@@ -28,6 +28,99 @@
     />
     <title>جامعة مؤتة | جامعة السيف والقلم</title>
     <script>
+      /* Android 7–11 System WebView (Chrome 58–92) ES polyfills */
+      (function () {
+        var g = typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : self);
+        if (typeof globalThis === 'undefined' && g) {
+          try { Object.defineProperty(g, 'globalThis', { value: g, configurable: true, writable: true }); } catch (e) { g.globalThis = g; }
+        }
+        if (typeof Object.fromEntries !== 'function') {
+          Object.fromEntries = function (entries) {
+            var out = {};
+            if (!entries) return out;
+            var arr = Array.from ? Array.from(entries) : entries;
+            for (var i = 0; i < arr.length; i++) {
+              var pair = arr[i];
+              if (pair != null) out[pair[0]] = pair[1];
+            }
+            return out;
+          };
+        }
+        if (typeof Object.hasOwn !== 'function') {
+          Object.hasOwn = function (obj, key) {
+            return Object.prototype.hasOwnProperty.call(obj, key);
+          };
+        }
+        if (typeof Array.prototype.flat !== 'function') {
+          Array.prototype.flat = function (depth) {
+            var d = depth === undefined ? 1 : Number(depth);
+            var flatten = function (arr, lvl) {
+              var res = [];
+              for (var i = 0; i < arr.length; i++) {
+                if (!(i in arr)) continue;
+                var v = arr[i];
+                if (Array.isArray(v) && lvl > 0) res = res.concat(flatten(v, lvl - 1));
+                else res.push(v);
+              }
+              return res;
+            };
+            return flatten(this, isNaN(d) ? 0 : d);
+          };
+        }
+        if (typeof Array.prototype.flatMap !== 'function') {
+          Array.prototype.flatMap = function (fn, thisArg) {
+            var res = [];
+            for (var i = 0; i < this.length; i++) {
+              if (!(i in this)) continue;
+              var mapped = fn.call(thisArg, this[i], i, this);
+              if (Array.isArray(mapped)) {
+                for (var j = 0; j < mapped.length; j++) res.push(mapped[j]);
+              } else {
+                res.push(mapped);
+              }
+            }
+            return res;
+          };
+        }
+        if (typeof String.prototype.replaceAll !== 'function') {
+          String.prototype.replaceAll = function (search, replacement) {
+            if (search instanceof RegExp) {
+              if (!search.global) throw new TypeError('replaceAll must be called with a global RegExp');
+              return this.replace(search, replacement);
+            }
+            return this.split(String(search)).join(String(replacement));
+          };
+        }
+        if (typeof String.prototype.matchAll !== 'function') {
+          String.prototype.matchAll = function (re) {
+            var flags = (re && re.flags ? re.flags : '');
+            if (flags.indexOf('g') === -1) flags += 'g';
+            var rx = new RegExp(re.source || String(re), flags);
+            rx.lastIndex = (re && re.lastIndex) || 0;
+            var str = String(this);
+            var hits = [];
+            var m;
+            while ((m = rx.exec(str)) !== null) {
+              hits.push(m);
+              if (m[0] === '') rx.lastIndex++;
+            }
+            return hits;
+          };
+        }
+        if (typeof Promise !== 'undefined' && typeof Promise.allSettled !== 'function') {
+          Promise.allSettled = function (items) {
+            var arr = Array.from ? Array.from(items) : items;
+            return Promise.all(arr.map(function (p) {
+              return Promise.resolve(p).then(
+                function (value) { return { status: 'fulfilled', value: value }; },
+                function (reason) { return { status: 'rejected', reason: reason }; }
+              );
+            }));
+          };
+        }
+      })();
+    </script>
+    <script>
       (function () {
         try {
           var t = localStorage.getItem('mutah_eng_theme_v1');
@@ -42,8 +135,8 @@
         } catch (e) {}
       })();
     </script>
-    <script type="module" crossorigin src="./assets/index-C0XN68In.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-TZ1NeyKb.css">
+    <script type="module" crossorigin src="./assets/index-BOaeeWFu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bxk-683H.css">
   </head>
   <body>
     <div id="root"></div>

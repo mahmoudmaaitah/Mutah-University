@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mutah-university-pwa-v70';
+const CACHE_NAME = 'mutah-university-pwa-v71';
 const APP_SHELL = [
   './',
   './index.html',
@@ -17,11 +17,13 @@ self.addEventListener('install', (event) => {
     caches
       .open(CACHE_NAME)
       .then((cache) =>
-        Promise.allSettled(
+        Promise.all(
           APP_SHELL.map((url) =>
-            fetch(url, { cache: 'no-cache' }).then((res) => {
-              if (res.ok) return cache.put(url, res);
-            })
+            fetch(url, { cache: 'no-cache' })
+              .then((res) => {
+                if (res && res.ok) return cache.put(url, res);
+              })
+              .catch(() => {})
           )
         )
       )
